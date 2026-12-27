@@ -1102,6 +1102,16 @@ class MainTest(unittest.TestCase):
 
 		self.assertEqual(result, expected)
 
+	def test_mergeIntervalsSingleDay_keeps_range_without_conditional_interval(self):
+		ohRanges = ["06:00-10:00", "16:00-20:00"]
+		interval = 30
+		condIntervals = { "07:00-09:00": 10 }
+
+		result = Main()._mergeIntervalsSingleDay(ohRanges, interval, condIntervals)
+		expected = { "06:00-07:00": 30, "07:00-09:00": 10, "09:00-10:00": 30, "16:00-20:00": 30 }
+
+		self.assertEqual(result, expected)
+
 	def test_mergeIntervalsSingleDay_fails_oh_notcovering_condintervals(self):
 		ohRanges = ["03:00-15:15"]
 		interval = 10
