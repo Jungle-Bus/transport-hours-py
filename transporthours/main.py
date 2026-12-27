@@ -363,6 +363,10 @@ class Main:
 			ohhOverMidnight = ohh[0] > ohh[1]
 			thisCondHours = [ ch for ch in (condHours if ohhOverMidnight else sortedCondHours) if self._hourRangeWithin(ohh, ch) ]
 
+			if not thisCondHours:
+				ohHoursWithoutConds.append("-".join(ohh))
+				continue
+
 			for i in range(len(thisCondHours)):
 				ch = thisCondHours[i]
 				isFirst = i == 0
